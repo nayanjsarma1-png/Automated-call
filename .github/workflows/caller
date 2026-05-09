@@ -1,0 +1,30 @@
+name: Caller
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Caller
+        env:
+          SID: ${{ secrets.SID }}
+          AUTH_KEY: ${{ secrets.AUTH_KEY }}
+          TO_NUMBER: ${{ secrets.TO_NUMBER }}
+          FROM_NUMBER: ${{ secrets.FROM_NUMBER }}
+        run: python main.py
+
+      
